@@ -1,0 +1,218 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+  {% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Manage Cards {% endblock %}
+{% block content %}
+    {% url 'user:dashboard' as dashboard_url %}
+    {% with title_sub="Dashboard" title="Manage Cards" url=dashboard_url%}
+    {% include "partials/backend/pagetitle.html" %}
+    {% endwith %}
+
+<!--begin::App-->
+    {% include "partials/backend/messages.html" %}
+    <div class="row">
+
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Manage Cards</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">Easily view and control user bank cards from a centralized dashboard. Admins can inspect cardholder information, track card status (active, pending, or frozen), and take actions such as freezing a card or approving pending requests. This section ensures secure oversight of all issued cards and supports quick administrative decisions.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4>All Cards</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-box table-responsive">
+                        <table class="table table-hover text-nowrap">
+                            <thead class="table-light border-0">
+                                <tr>
+                                    <th>SN</th>
+                                    <th>Acct No.</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Card Number</th>
+                                    <th>Expiry Date</th>
+                                    <th>CVV</th>
+                                    <th>Status</th>
+                                    <th>Frozen</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if object_list %}
+                                    {% for object in object_list %}
+                                    <tr>
+                                        <td>{{forloop.counter}}</td>
+                                        <td>{{object.user.username|upper}}</td>
+                                        <td>{{object.user.personal_info|upper}}</td>
+                                        <td>{{object.user.email}}</td>
+                                        <td>{{object.masked_card_number}}</td>
+                                        <td>{{object.expiry_date|date:"m/y"}}</td>
+                                        <td>{{object.cvv}}</td>
+                                        <td>
+                                            {% if object.approved %}
+                                                <span class="badge bg-success-subtle text-success py-1 rounded-3 border border-success">Approved</span>
+                                            {% else %}
+                                            <span class="badge bg-warning-subtle text-warning py-1 rounded-3 border border-warning">Pending</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if object.approved %}
+                                                {% if object.is_active %}
+                                                    <span class="badge bg-success-subtle text-success py-1 rounded-3 border border-success">Active</span>
+                                                {% else %}
+                                                <span class="badge bg-warning-subtle text-warning py-1 rounded-3 border border-warning">Frozen</span>
+                                                {% endif %}
+                                            {% else %}
+                                                <span class="badge bg-secondary-subtle text-secondary py-1 rounded-3 border border-secondary">Inactive</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{object.timestamp}}</td>
+                                        <td>
+                                            <a class="btn btn-outline-primary btn-sm" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#viewModal{{forloop.counter}}">View</a>
+                                            <a class="btn btn-primary btn-sm" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#approveModal{{forloop.counter}}">Approve</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    {% include 'partials/backend/empty_list.html' %}
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% for object in object_list %}
+                <div class="modal fade" id="approveModal{{forloop.counter}}" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Approve/Deactivate Card</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"><span>×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Are you sure you want to approve this card?</p>
+                                <br>
+                                <p><b>Account Name</b>: {{object.user.personal_info}}</p>
+                                <p><b>Account Number</b>: {{object.user.username}}</p>
+                                <p><b>Email</b>: {{object.user.email}}</p>
+                                <p><b>Card Number</b>: {{object.masked_card_number}}</p>
+                                <p><b>Expiry Date</b>: {{object.expiry_date|date:"m/y"}}</p>
+                                <p><b>CVV</b>: {{object.cvv}}</p>
+                                <p><b>Card Approved</b>: {% if object.approved %}Approved {% else %}Pending{% endif %}</p>
+                                <p><b>Card Frozen</b>: {% if object.approved %} {% if object.is_active %} Active {% else %} Frozen{% endif %} {% else %}Inactive{% endif %}</p>
+                                <p><b>Date</b>: {{object.timestamp}}</p>
+                                <br>
+                            </div>
+                            <div class="modal-footer">
+                                <form action="" method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" value="{{object.card_id}}" name="card_id">
+                                    <button class="btn btn-danger" type="submit" name="delete">Delete</button>
+                                    <button class="btn btn-secondary" type="submit" name="deactivate">Deactivate</button>
+                                    <button class="btn btn-primary" type="submit" name="approve">Approve</button>
+                                </form>
+                                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="viewModal{{forloop.counter}}" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered" role="document">
+                        <div class="modal-content ">
+                            <div class="modal-header">
+                                <h5 class="modal-title">View Card Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"><span>×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body">
+                                <p>The details of the card is outline below</p>
+                                <br>
+                                <p><b>Account Name</b>: {{object.user.personal_info}}</p>
+                                <p><b>Account Number</b>: {{object.user.username}}</p>
+                                <p><b>Email</b>: {{object.user.email}}</p>
+                                <p><b>Card Number</b>: {{object.masked_card_number}}</p>
+                                <p><b>Expiry Date</b>: {{object.expiry_date|date:"m/y"}}</p>
+                                <p><b>CVV</b>: {{object.cvv}}</p>
+                                <p><b>Card Approved</b>: {% if object.approved %}Approved {% else %}Pending{% endif %}</p>
+                                <p><b>Card Frozen</b>: {% if object.approved %} {% if object.is_active %} Active {% else %} Frozen{% endif %} {% else %}Inactive{% endif %}</p>
+                                <p><b>Date</b>: {{object.timestamp}}</p>
+                                <br>
+                            </div>
+                            <div class="modal-footer">
+                                <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div><!--End row-->
+    <script src="/static/backend/assets/js/country-states.js"></script>
+    <script>
+    // user country code for selected option
+        var user_country_code = "US";
+
+            (() => {
+                // script https://www.html-code-generator.com/html/drop-down/state-name
+
+                // Get the country name and state name from the imported script.
+                const country_list = country_and_states.country;
+                const state_list = country_and_states.states;
+
+                const id_state_option = document.getElementById("state");
+                const id_country_option = document.getElementById("country");
+
+                const create_country_selection = () => {
+                    let option = '';
+                    option += '<option value="">select country</option>';
+                    for (const country_code in country_list) {
+                        // set selected option user country
+                        let selected = (country_code == user_country_code) ? ' selected' : '';
+                        option += '<option value="' + country_code + '"' + selected + '> '
+                        + country_list[country_code] + '</option>';
+                    }
+                    id_country_option.innerHTML = option;
+                };
+
+                const create_states_selection = () => {
+                    // selected country code
+                    let selected_country_code = id_country_option.value;
+                    // get state names by selected country-code
+                    let state_names = state_list[selected_country_code];
+
+                    // if invalid country code
+                    if (!state_names) {
+                        id_state_option.innerHTML = '<option>select state</option>';
+                        return;
+                    }
+                    // create option
+                    let option = '';
+                    option += '<option>select state</option>';
+                    state_names.forEach(state => {
+                        option += '<option value="' + state.code + '">' + state.name + '</option>';
+                    });
+                    id_state_option.innerHTML = option;
+                };
+
+                // country select change event update state code
+                id_country_option.addEventListener('change', create_states_selection);
+
+                create_country_selection();
+                create_states_selection();
+            })();
+    </script>
+{% endblock content %}

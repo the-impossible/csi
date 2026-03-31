@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Contact {% endblock title %}
+{% block head %} {% include 'partials/frontend/head.html' %} {% endblock head %}
+{% block body %}
+    <!-- Start Preloader -->
+   {% include "partials/frontend/preloader.html" %}
+    <!-- End Preloader -->
+
+    <!-- Start Navbar -->
+    {% include "partials/frontend/nav.html" %}
+    <!-- End Navbar -->
+
+    <!-- Start Mobile Navbar Area -->
+    {% include "partials/frontend/mobile_nav.html" %}
+    <!-- End Mobile Navbar Area -->
+
+    <!-- Start Page Banner Area -->
+    <div class="page-banner-area bg-img" style="background-image: url({% static 'frontend/assets/images/page-bg.png' %});">
+        <div class="container position-relative">
+            <div class="page-banner-content text-center">
+                <h2>Contact Us</h2>
+                <ul class="p-0 m-0 list-unstyled d-flex align-items-center justify-content-center breadcrumbs">
+                    <li>
+                        <a href="{% url "landing:home" %}">Home</a>
+                    </li>
+                    <li>
+                        <span>Contact Us</span>
+                    </li>
+                </ul>
+            </div>
+            <img src="{% static 'frontend/assets/images/shape14.png' %}" class="position-absolute top-50 start-0 translate-middle-y ps-5 ms-3 d-none d-xl-inline-block transform-unset" alt="shape14">
+            <img src="{% static 'frontend/assets/images/shape15.png' %}" class="position-absolute top-50 end-0 translate-middle-y d-none d-xl-inline-block transform-unset" alt="shape15">
+        </div>
+    </div>
+    <!-- End Page Banner Area -->
+
+    <!-- Start Contact Us Info Area -->
+    <div class="contact-us-info-area pt-120">
+        <div class="container mw-1690">
+            {% include "partials/backend/messages.html" %}
+            <div class="bg-dark-div">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="contact-us-info-single-item">
+                            <div class="d-flex align-items-center gap-20">
+                                <div class="flex-shrink-0">
+                                    <i class="ti ti-phone"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span class="d-block">Phone Number</span>
+                                    <a href="tel:{{company_phone}}" class="text-decoration-none">{{company_phone}}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="contact-us-info-single-item">
+                            <div class="d-flex align-items-center gap-20">
+                                <div class="flex-shrink-0">
+                                    <i class="ti ti-mail"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span class="d-block">Email Address</span>
+                                    <a href="mailto:{{ company_email }}" class="text-decoration-none">{{ company_email }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="contact-us-info-single-item">
+                            <div class="d-flex align-items-center gap-20">
+                                <div class="flex-shrink-0">
+                                    <i class="ti ti-map-pin"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span class="d-block">Address</span>
+                                    <p>1749 W Peterson Ave Chicago, Illinois(IL)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Start Contact Us Info Area -->
+
+    <!-- Start Contact Us Area -->
+    <div class="contact-us-area ptb-120">
+        <div class="container mw-1690">
+            <div class="row g-4 align-items-center" data-cues="slideInUp" data-duration="900">
+                <div class="col-xl-6">
+                    <div class="contact-us-form bg-eff6ff">
+                        <h3 class="mt-0">Let's Start A Conversation</h3>
+                        <p>Your email address will not be published. Required fields are marked *</p>
+
+                        <form action="" method="post">
+                            <div class="row g-4">
+                                {% csrf_token %}
+                                <div class="col-lg-6">
+                                    {{ form.name }}
+                                </div>
+                                <div class="col-lg-6">
+                                    {{ form.email }}
+                                </div>
+                                <div class="col-lg-12">
+                                    {{ form.subject }}
+                                </div>
+                                <div class="col-lg-12">
+                                    {{ form.message }}
+                                </div>
+                                <div class="col-lg-12">
+                                    <button type="submit" class="default-btn mt-4"> Send message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="contact-us-content position-relative">
+                        <span class="top-title">get in touch</span>
+                        <h2 class="main-title mw-100">We're Here to <span class="under-line">Support</span> Your Asset Security</h2>
+
+                        <p>If you have questions about your secure wallet, recovered assets, or account access, our support team is ready to assist. We are committed to providing reliable guidance and timely responses to ensure your experience on our platform remains safe and seamless. If you encounter any issues or need help managing your recovered assets, please don't hesitate to reach out to us.</p>
+
+                        <h3>Opening Hours</h3>
+                        <div class="position-relative z-1">
+                            <ul class="p-0 m-0 list-unstyled">
+                                <li>Monday - Friday, 8 AM - 6 PM</li>
+                                <li>Saturday - Sunday, 10 AM - 9 PM</li>
+                                <li class="d-flex align-items-center gap-10 social-link">
+                                    <span>Social Media:</span>
+                                    <a href="https://www.facebook.com/" target="_blank" class="text-decoration-none">
+                                            <i class="ti ti-brand-facebook"></i>
+                                        </a>
+                                    <a href="https://www.facebook.com/" target="_blank" class="text-decoration-none">
+                                            <i class="ti ti-brand-instagram"></i>
+                                        </a>
+                                    <a href="https://www.facebook.com/" target="_blank" class="text-decoration-none">
+                                            <i class="ti ti-brand-x"></i>
+                                        </a>
+                                    <a href="https://www.facebook.com/" target="_blank" class="text-decoration-none">
+                                            <i class="ti ti-brand-linkedin"></i>
+                                        </a>
+                                </li>
+                            </ul>
+
+                            <img src="{% static 'frontend/assets/images/shape11.png' %}" class="position-absolute top-50 end-0 translate-middle-y d-none d-lg-inline-block" alt="shape11">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Contact Us Area -->
+
+    <!-- Start Footer Area -->
+    {% include "partials/frontend/footer.html" %}
+    <!-- End Footer Area -->
+
+    <!-- Start CopyRight Area -->
+    {% include "partials/frontend/copyright.html" %}
+    <!-- End CopyRight Area -->
+
+    <!-- Start Back To Up Area -->
+    {% include "partials/frontend/scroll-top.html" %}
+    <!-- End Back To Up Area -->
+
+    <!-- Start Script -->
+    {% include "partials/frontend/script.html" %}
+    <!-- End Script -->
+
+{% endblock body %}

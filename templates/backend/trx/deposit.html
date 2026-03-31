@@ -1,0 +1,188 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+{% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Wallet Binding {% endblock %}
+{% block content %}
+{% url 'user:wallet_details' as wallets_url %}
+{% with title_sub="Wallet" title="Wallet Binding" url=wallets_url%}
+{% include "partials/backend/pagetitle.html" %}
+{% endwith %}
+
+<!--begin::App-->
+{% include "partials/backend/messages.html" %}
+<div class="row">
+
+    <!-- SUBSCRIPTION PAYMENT -->
+    <div class="col-12 col-xl-5">
+        <div class="card card-h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Bind Wallet</h5>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted mb-4">
+                    Enter the cryptocurrency wallet address you wish to bind for withdrawals.
+                    A binding fee is required for each wallet. After submitting your request,
+                    you will receive payment instructions and will be required to upload your
+                    transaction proof for verification.
+                </p>
+
+                <form method="POST" action="{% url "trx:complete_wallet_binding_deposit" %}">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+
+                    <button type="submit" name="bind_payment" class="btn btn-primary w-100">
+                        Proceed to Binding Payment
+                    </button>
+                </form>
+
+                <div class="border rounded-3 bg-warning-subtle p-3 mt-4">
+                    <strong>Important:</strong>
+                    Each withdrawal wallet requires a binding fee. Ensure that the wallet
+                    address and cryptocurrency network are correct before submitting your
+                    request. Incorrect information may delay the verification process.
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT STEPS -->
+    <div class="col-12 col-xl-4">
+        <div class="card card-h-100">
+
+            <div class="card-header">
+                <h5 class="card-title mb-0">Wallet Binding Instructions</h5>
+            </div>
+
+            <div class="card-body">
+                <div class="d-flex mb-4">
+                    <div class="me-3">
+                        <span class="badge bg-primary rounded-circle p-3">1</span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Enter Withdrawal Address</h6>
+                        <p class="text-muted mb-0">
+                            Provide the cryptocurrency wallet address you want to bind for withdrawals.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4">
+                    <div class="me-3">
+                        <span class="badge bg-primary rounded-circle p-3">2</span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Pay Binding Fee</h6>
+                        <p class="text-muted mb-0">
+                            A binding fee is required for each wallet. Send the exact fee to the provided deposit
+                            address.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex mb-4">
+                    <div class="me-3">
+                        <span class="badge bg-primary rounded-circle p-3">3</span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Submit Payment Proof</h6>
+                        <p class="text-muted mb-0">
+                            Upload your transaction proof so the payment can be verified.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="d-flex">
+                    <div class="me-3">
+                        <span class="badge bg-success rounded-circle p-3">4</span>
+                    </div>
+                    <div>
+                        <h6 class="mb-1">Wallet Binded</h6>
+                        <p class="text-muted mb-0">
+                            Once the payment is confirmed you will gained full access to withdraw your funds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Wallet HISTORY -->
+    <div class="col-12 mt-4">
+        <div class="card">
+
+            <div class="card-header">
+                <h4 class="mb-0">Wallet Binding History</h4>
+            </div>
+
+            <div class="card-body">
+                <div class="table-box table-responsive">
+
+                    <table class="table table-hover text-nowrap">
+
+                        <thead class="table-light border-0">
+                            <tr>
+                                <th>#</th>
+                                <th>Wallet Address</th>
+                                <th>Wallet Type</th>
+                                <th>Wallet Network</th>
+                                <th>Status</th>
+                                <th>Binding Fee</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% if object_list %}
+                            {% for object in object_list %}
+
+                            <tr>
+
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ object.withdrawal_address }}</td>
+                                <td>{{ object.crypto_type.crypto_type }}</td>
+                                <td>{{ object.crypto_type.crypto_network }}</td>
+                                <td>
+                                    {% if object.status.transaction_status == 'Completed' %}
+                                    <span class="badge bg-success-subtle text-success border border-success">
+                                        Completed
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-warning-subtle text-warning border border-warning">
+                                        Pending
+                                    </span>
+                                    {% endif %}
+                                </td>
+                                <td>${{ object.binding_fee.amount }}</td>
+                                <td>{{ object.timestamp }}</td>
+                            </tr>
+
+                            {% endfor %}
+                            {% else %}
+                            {% include 'partials/backend/empty_list.html' %}
+                            {% endif %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+</div>
+<!--End container-fluid-->
+</main>
+<!--End app-wrapper-->
+{% endblock content %}

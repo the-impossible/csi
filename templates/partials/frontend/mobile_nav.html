@@ -1,0 +1,37 @@
+{% load static %}
+<div class="mobile-navbar offcanvas offcanvas-end border-0" tabindex="-1" id="offcanvasExample">
+    <div class="offcanvas-header">
+        <div class="">
+            <a href="{% url "landing:home" %}" class="logo d-inline-block">
+                    <img src="{% static 'frontend/assets/images/csi-logo.svg' %}" alt="logo">
+                </a>
+            <a href="{% url "landing:home" %}" class="logo d-none">
+                    <img src="{% static 'frontend/assets/images/csi-logo-white.svg' %}" alt="logo">
+                </a>
+        </div>
+
+        <button type="button" class="btn-close opacity-1" data-bs-dismiss="offcanvas" aria-label="Close">
+                <i class="ti ti-x"></i>
+            </button>
+    </div>
+
+    <div class="offcanvas-body">
+        <ul class="mobile-menu">
+            <li class="mobile-menu-list without-icon border-bottom">
+                <a href="{% url "landing:home" %}" class="nav-link">Home</a>
+            </li>
+
+            <li class="mobile-menu-list without-icon border-bottom">
+                <a href="{% url "landing:about" %}" class="nav-link">About Us</a>
+            </li>
+
+            <li class="mobile-menu-list without-icon border-bottom">
+                <a href="{% url "landing:services" %}" class="nav-link">Services</a>
+            </li>
+
+            <li class="mobile-menu-list without-icon border-bottom">
+                <a href="{% url "landing:contact" %}" class="nav-link">Contact Us</a>
+            </li>
+        </ul>
+    </div>
+</div>

@@ -1,0 +1,157 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load humanize %}
+{% load crispy_forms_tags %}
+{% block head %}
+  {% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Withdrawal Asset {% endblock %}
+{% block content %}
+    {% url 'user:dashboard' as dashboard_url %}
+    {% with title_sub="Dashboard" title="Withdrawal" url=dashboard_url%}
+    {% include "partials/backend/pagetitle.html" %}
+    {% endwith %}
+
+<!--begin::App-->
+            {% include "partials/backend/messages.html" %}
+            <div class="row">
+
+                <div class="col-12 col-xl-5">
+                    <div class="card card-h-100">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Withdraw Asset</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-muted mb-4">
+                                You can withdraw your funds to your bound receiving address. Withdrawals are processed securely and typically settle within 1-2 business days after confirmation.
+                            </p>
+                            <div class="border rounded-3 p-3 mb-4 bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">Wallet Balance:</span>
+                                    <strong>${{ wallet_balance|intcomma }}</strong>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-muted">Withdrawal Limit:</span>
+                                    <strong>${{ withdrawal_limit|intcomma }}</strong>
+                                </div>
+                            </div>
+                            <form method="POST">
+                                {% csrf_token %}
+                                {{form|crispy}}
+                                <button type="submit" class="btn btn-primary" id="intiate_transfer" name="intiate_withdraw">Confirm Withdrawal</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-7">
+                    <div class="card overflow-hidden p-4">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Withdrawal Instructions</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <ol class="ps-3">
+
+                                <li class="mb-3">
+                                    <p class="fw-bold mb-1">Select Withdrawal Account</p>
+                                    <ul>
+                                        <li>Choose your bound receiving wallet address.</li>
+                                        <li>Ensure the wallet address is correct before proceeding.</li>
+                                    </ul>
+                                </li>
+
+                                <li class="mb-3">
+                                    <p class="fw-bold mb-1">Enter Withdrawal Amount</p>
+                                    <ul>
+                                        <li>Input the amount you wish to withdraw.</li>
+                                        <li>Ensure it does not exceed your withdrawal limit.</li>
+                                    </ul>
+                                </li>
+
+                                <li class="mb-3">
+                                    <p class="fw-bold mb-1">Pay Withdrawal Fee</p>
+                                    <ul>
+                                        <li>A <strong>10% withdrawal fee</strong> is required to process your request.</li>
+                                        <li>The fee must be paid to your generated system wallet address.</li>
+                                        <li>This fee cannot be deducted from your account balance.</li>
+                                    </ul>
+                                </li>
+
+                                <li class="mb-3">
+                                    <p class="fw-bold mb-1">Upload Payment Proof</p>
+                                    <ul>
+                                        <li>Submit a screenshot or transaction hash as proof of payment.</li>
+                                    </ul>
+                                </li>
+
+                                <li>
+                                    <p class="fw-bold mb-1">Withdrawal Processing</p>
+                                    <ul>
+                                        <li>Once your payment is verified, your withdrawal will be processed.</li>
+                                        <li>Funds will be sent to your bound receiving wallet.</li>
+                                    </ul>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-xl-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Recent Transactions</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-box table-responsive">
+                                <table class="table table-hover text-nowrap">
+                                    <thead class="table-light border-0">
+                                        <tr>
+                                            <th>SN</th>
+                                            <th>Transaction Ref</th>
+                                            <th>Amount</th>
+                                            <th>Withdrawal Fee</th>
+                                            <th>Receiving Wallet</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% if object_list %}
+                                            {% for object in object_list %}
+                                            <tr>
+                                                <td>{{forloop.counter}}</td>
+                                                <td>{{object.trx_reference|upper}}</td>
+                                                <td>-${{object.amount}} </td>
+                                                <td>-${{object.withdrawal_fee}} </td>
+                                                <td>{{object.withdrawal_wallet.withdrawal_address}} </td>
+                                                <td> <span class="badge bg-success-subtle text-success py-1 rounded-3 border border-success">DEBIT</span> </td>
+                                                <td>
+                                                    {% if object.status.transaction_status == 'Completed' %}
+                                                        <span class="badge bg-success-subtle text-success py-1 rounded-3 border border-success">Completed</span>
+                                                    {% elif object.status.transaction_status == 'Failed' %}
+                                                        <span class="badge bg-danger-subtle text-danger py-1 rounded-3 border border-danger">Failed</span>
+                                                    {% elif object.status.transaction_status == 'Pending' %}
+                                                        <span class="badge bg-warning-subtle text-warning py-1 rounded-3 border border-warning">Pending</span>
+                                                    {% else %}
+                                                        <span class="badge bg-info-subtle text-info py-1 rounded-3 border border-info">N/A</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td>{{object.timestamp}}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        {% else %}
+                                            {% include 'partials/backend/empty_list.html' %}
+                                        {% endif %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!--End row-->
+        </div><!--End container-fluid-->
+    </main><!--End app-wrapper-->
+{% endblock content %}

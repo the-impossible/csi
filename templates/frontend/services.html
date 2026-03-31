@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} About {% endblock title %}
+{% block head %} {% include 'partials/frontend/head.html' %} {% endblock head %}
+{% block body %}
+    <!-- Start Preloader -->
+   {% include "partials/frontend/preloader.html" %}
+    <!-- End Preloader -->
+
+    <!-- Start Navbar -->
+    {% include "partials/frontend/nav.html" %}
+    <!-- End Navbar -->
+
+    <!-- Start Mobile Navbar Area -->
+    {% include "partials/frontend/mobile_nav.html" %}
+    <!-- End Mobile Navbar Area -->
+
+    <!-- Start Page Banner Area -->
+    <div class="page-banner-area bg-img" style="background-image: url({% static 'frontend/assets/images/page-bg.png' %});">
+        <div class="container position-relative">
+            <div class="page-banner-content text-center">
+                <h2>Services</h2>
+                <ul class="p-0 m-0 list-unstyled d-flex align-items-center justify-content-center breadcrumbs">
+                    <li>
+                        <a href="{% url "landing:services" %}">Home</a>
+                    </li>
+                    <li>
+                        <span>Services</span>
+                    </li>
+                </ul>
+            </div>
+            <img src="{% static 'frontend/assets/images/shape14.png' %}" class="position-absolute top-50 start-0 translate-middle-y ps-5 ms-3 d-none d-xl-inline-block transform-unset" alt="shape14">
+            <img src="{% static 'frontend/assets/images/shape15.png' %}" class="position-absolute top-50 end-0 translate-middle-y d-none d-xl-inline-block transform-unset" alt="shape15">
+        </div>
+    </div>
+    <!-- End Page Banner Area -->
+
+    <!-- Start Services Area -->
+    <div class="services-area ptb-120">
+        <div class="container mw-1690">
+            <div class="text-center mb-60 mt-0">
+                <span class="top-title">our features</span>
+                <h2 class="main-title mx-auto">Advanced Tools for <span class="under-line">Securing</span> and Managing Recovered Assets</h2>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services1.png' %}" alt="services">
+                        <h3>Secure Asset Storage</h3>
+                        <p class="text-body">Recovered digital assets are stored within a protected wallet environment built with advanced encryption and multi-layer security protocols. This ensures that assets remain safe from unauthorized access while providing users with secure access whenever needed.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services2.png' %}" alt="services">
+                        <h3>Real-Time Asset Monitoring</h3>
+                        <p class="text-body">Users can monitor their recovered assets directly from their dashboard. Real-time updates and transaction records provide full visibility, helping users stay informed about the status and activity of their stored digital assets.</p>
+                        <br>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services3.png' %}" alt="services">
+                        <h3>Multi-Layer Security Protection</h3>
+                        <p class="text-body">Our platform integrates multiple security measures such as two-factor authentication, encrypted systems, and secure access controls. These layers of protection work together to safeguard accounts and ensure that recovered assets remain protected at all times.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services4.png' %}" alt="services">
+                        <h3>Easy Wallet Management</h3>
+                        <p class="text-body">The user-friendly dashboard allows individuals to easily manage their assets, review transaction activity, and perform secure transfers. The interface is designed to make asset management simple while maintaining high security standards.</p>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services5.png' %}" alt="services">
+                        <h3>Global Accessibility</h3>
+                        <p class="text-body">Users can securely access their wallet and recovered assets from anywhere in the world. With reliable infrastructure and secure login systems, the platform ensures consistent and protected access across devices and locations.</p>
+                        <br>
+                    </a>
+                </div>
+
+                <div class="col-md-6 col-lg-4 col-xl-4">
+                    <a class="services-single-item bg-eff6ff d-block text-decoration-none">
+                        <img src="{% static 'frontend/assets/images/services6.png' %}" alt="services">
+                        <h3>Transparent Transaction Records</h3>
+                        <p class="text-body">Every transaction performed within the wallet is logged and recorded for transparency. This provides users with clear transaction histories and ensures accountability when managing recovered digital assets.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Services Area -->
+
+    <!-- Start Testimonial Area -->
+    {% include "partials/frontend/review.html" %}
+    <!-- End Testimonial Area -->
+
+    <!-- Start FAQ  Area -->
+    {% include "partials/frontend/faq.html" %}
+    <!-- End FAQ  Area -->
+
+    <!-- Start Footer Area -->
+    {% include "partials/frontend/footer.html" %}
+    <!-- End Footer Area -->
+
+    <!-- Start CopyRight Area -->
+    {% include "partials/frontend/copyright.html" %}
+    <!-- End CopyRight Area -->
+
+    <!-- Start Back To Up Area -->
+    {% include "partials/frontend/scroll-top.html" %}
+    <!-- End Back To Up Area -->
+
+    <!-- Start Script -->
+    {% include "partials/frontend/script.html" %}
+    <!-- End Script -->
+
+{% endblock body %}

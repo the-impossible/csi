@@ -1,0 +1,220 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load humanize %}
+{% block head %}
+{% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Complete Withdrawal {% endblock %}
+{% block content %}
+    {% url 'trx:wallet_withdrawal' as wallet_withdraw_url %}
+    {% with title_sub="Withdrawal" title="Complete Withdrawal" url=wallet_withdraw_url %}
+    {% include "partials/backend/pagetitle.html" %}
+{% endwith %}
+
+<!--begin::App-->
+{% include "partials/backend/messages.html" %}
+<div class="row">
+    <div class="col-12 col-xl-6">
+        <div class="card card-h-100">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Complete Withdrawal</h5>
+            </div>
+
+            <div class="card-body">
+
+                <!-- FEE HIGHLIGHT -->
+                <div class="text-center mb-4">
+                    <p class="text-muted mb-1">Withdrawal Processing Fee</p>
+                    <h2 class="fw-bold text-primary">${{ withdraw_data.fee|intcomma }}</h2>
+                    <small class="text-muted">Pay this fee to complete your withdrawal</small>
+                </div>
+
+                <!-- QUICK INFO -->
+                <div class="border rounded-3 p-3 mb-4 bg-light">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Withdrawal Amount</span>
+                        <strong>${{ withdraw_data.amount|intcomma }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Withdrawal Fee</span>
+                        <strong>${{ withdraw_data.fee|intcomma }}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Receiving Address Network Type</span>
+                        <strong>{{ wallet_address.crypto_type}} </strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Receiving Address</span>
+                        <strong>{{wallet_address.withdrawal_address|truncatechars:20 }}</strong>
+                    </div>
+                </div>
+
+                <!-- PAYMENT INSTRUCTION -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Send Payment To</label>
+                    <div class="input-group">
+                        <input type="text"
+                            class="form-control"
+                            value="{{ fee_address }}"
+                            id="walletAddress"
+                            readonly>
+                        <button class="btn btn-outline-secondary copy-address"
+                                type="button"
+                                data-address="{{ fee_address }}">
+                            <i class="bi bi-copy"></i>
+                        </button>
+                    </div>
+                    <small class="text-muted">Copy the address and send the exact fee amount</small>
+                </div>
+
+                <!-- FORM -->
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    {{ form|crispy }}
+
+                    <!-- PROOF PREVIEW -->
+                    <div class="mt-3">
+                        <img id="proofPreview"
+                            class="img-fluid rounded border"
+                            style="max-height: 250px; display: none;">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="transactionID" class="form-label">Transaction pin<span class="text-danger">*</span></label>
+                        <div class="position-relative">
+                            <input type="password"
+                                name="transaction_pin"
+                                id="transactionPinID"
+                                class="form-control"
+                                inputmode="numeric"
+                                placeholder="e.g 1234"
+                                pattern="\d{4}"
+                                maxlength="4"
+                                required
+                                value="" />
+
+                            <button type="button"
+                                class="btn btn-link position-absolute end-0 top-0 text-decoration-none text-muted toggle-password"
+                                id="toggle-password" data-target="transactionPinID"><i
+                                    class="ri-eye-off-line align-middle"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mt-4" name="complete_payment">Complete Withdrawal</button>
+                </form>
+
+                <!-- NOTE -->
+                <div class="border rounded-3 bg-light p-3 mt-4 small text-muted">
+                    Ensure you send the exact amount to the correct wallet address.
+                    Incorrect transactions may delay verification.
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-6">
+        <div class="card overflow-hidden p-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Confirm Withdrawal</h5>
+            </div>
+
+            <div class="card-body">
+                <ol class="ps-3">
+
+                    <li class="mb-3">
+                        <p class="fw-bold mb-1">Review Withdrawal Details</p>
+                        <ul>
+                            <li>Confirm your selected wallet address and withdrawal amount.</li>
+                            <li>Ensure all details are correct before proceeding.</li>
+                        </ul>
+                    </li>
+
+                    <li class="mb-3">
+                        <p class="fw-bold mb-1">Pay Network & Processing Fee</p>
+                        <ul>
+                            <li>A <strong>10% fee</strong> is required to complete your withdrawal (includes network/gas and compliance charges).</li>
+                            <li>Send the exact amount to the provided system wallet address.</li>
+                            <li>This fee must be paid externally and cannot be deducted from your balance.</li>
+                        </ul>
+                    </li>
+
+                    <li class="mb-3">
+                        <p class="fw-bold mb-1">Submit Payment Proof</p>
+                        <ul>
+                            <li>Upload a clear screenshot.</li>
+                            <li>Ensure the proof shows the correct amount and wallet address.</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <p class="fw-bold mb-1">Processing & Completion</p>
+                        <ul>
+                            <li>Our team will verify your payment on the blockchain.</li>
+                            <li>Once confirmed, your withdrawal will be processed to your bound wallet address.</li>
+                            <li>Processing typically completes within <strong>1-2 business days</strong>.</li>
+                        </ul>
+                    </li>
+
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<!--End row-->
+
+<!-- start:: Default Modal -->
+<div class="modal fade" id="defaultModal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalLabel">
+                    Wallet Address Copied
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <p class="fw-bold mb-1">
+                        <span
+                            style="display: inline-flex; justify-content: center; align-items: center; background-color: #144B4B; border-radius: 50%; width: 100px; height: 100px;">
+                            <i class="ri-check-line text-white" style="font-size: 2.5rem;"></i>
+                        </span>
+
+                    </p>
+                    <p class="fw-bold mb-1 text-primary fs-5">{{ wallet_address.crypto_address }}</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--End modal-->
+
+</div>
+<!--End container-fluid-->
+
+<script>
+    document.getElementById('paymentProof').addEventListener('change', function (event) {
+        const preview = document.getElementById('proofPreview');
+        const file = event.target.files[0];
+
+        if (file && file.type.startsWith('image/')) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block'; // show only after selection
+        } else {
+            preview.src = '';
+            preview.style.display = 'none';
+        }
+
+    });
+    document.getElementById('copyAddress').addEventListener('click', function () {
+        const walletAddress = document.getElementById('walletAddress');
+        navigator.clipboard.writeText(walletAddress.value)
+    });
+</script>
+
+</main>
+<!--End app-wrapper-->
+
+{% endblock content %}

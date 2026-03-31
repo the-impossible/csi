@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Home {% endblock title %}
+{% block head %} {% include 'partials/frontend/head.html' %} {% endblock head %}
+{% block body %}
+    <!-- Start Preloader -->
+   {% include "partials/frontend/preloader.html" %}
+    <!-- End Preloader -->
+
+    <!-- Start Navbar -->
+    {% include "partials/frontend/nav.html" %}
+    <!-- End Navbar -->
+
+    <!-- Start Mobile Navbar Area -->
+    {% include "partials/frontend/mobile_nav.html" %}
+    <!-- End Mobile Navbar Area -->
+
+    <!-- Start Banner Area -->
+    <div class="banner-area style-two bg-img pt-120" style="background-image: url({% static 'frontend/assets/images/banner-bg2.jpg' %});">
+        <div class="container mw-1690 position-relative z-1">
+            <div class="banner-content mw-1240 mx-auto text-center" data-cues="slideInUp" data-group="images" data-duration="900">
+                <span class="top-title">Secure Your Wallet.</span>
+                <h1>Access Secure Wallet, <span class="under-line">Recover</span> What Matters</h1>
+            </div>
+
+            <div class="banner-content-three">
+                <div class="row g-4 justify-content-center" data-cues="slideInUp" data-group="images" data-duration="900">
+                    <div class="col-xl-4 col-sm-6">
+                        <p class="text-secondary">A protected wallet designed to store, secure, and manage recovered assets. Access your recovery dashboard, monitor secured funds, and manage your assets within a trusted, security-focused environment.</p>
+                        <a href="about-us.html" class="default-btn">Access Secure Wallet</a>
+
+                        <div class="d-flex flex-wrap align-items-center clients gap-20">
+                            <div class="d-flex">
+                                <img src="{% static 'frontend/assets/images/user4.jpg' %}" class="rounded-circle border-white border" alt="user">
+                                <img src="{% static 'frontend/assets/images/user5.jpg' %}" class="rounded-circle border-white border" alt="user">
+                                <img src="{% static 'frontend/assets/images/user6.jpg' %}" class="rounded-circle border-white border" alt="user">
+                            </div>
+                            <div>
+                                <span class="fs-18 d-block mb-2 text-secondary"><span class="fw-semibold">100K+</span> People Trusted Us</span>
+                                <div class="d-flex gap-1">
+                                    <i class="ti ti-star-filled fs-20 text-warning2 lh-1"></i>
+                                    <i class="ti ti-star-filled fs-20 text-warning2 lh-1"></i>
+                                    <i class="ti ti-star-filled fs-20 text-warning2 lh-1"></i>
+                                    <i class="ti ti-star-filled fs-20 text-warning2 lh-1"></i>
+                                    <i class="ti ti-star-filled fs-20 text-warning2 lh-1"></i>
+                                    <span class="fs-18 position-relative ms-2 text-secondary" style="top: -2px;"> (10k Reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-sm-6 order-3 order-xxl-2">
+                        <div class="banner-img transform-unset text-center">
+                            <img src="{% static 'frontend/assets/images/banner-img2.png' %}" alt="banner-img">
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-sm-6 order-2 order-xxl-3">
+                        <div class="d-sm-flex justify-content-end">
+                            <div>
+                                <div class="fun-fact-single-item">
+                                    <h2><span class="counter">10</span>M+</h2>
+                                    <p class="text-secondary">Protected Wallet Accounts</p>
+                                </div>
+                                <div class="fun-fact-single-item">
+                                    <h2><span class="counter">99.9</span>%</h2>
+                                    <p class="text-secondary">Secure Infrastructure Uptime</p>
+                                </div>
+                                <div class="fun-fact-single-item">
+                                    <h2>$<span class="counter">8</span>B+</h2>
+                                    <p class="text-secondary">Digital Assets Safeguarded</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Banner Area -->
+
+    <!-- Start Marquee Area -->
+    {% include "partials/frontend/marquee.html" %}
+    <!-- End Marquee Area -->
+
+    <!-- Start Partner Area -->
+    {% comment %} {% include "partials/frontend/partner.html" %} {% endcomment %}
+    <!-- End Partner Area -->
+
+    <!-- Start Choose US Area -->
+    <div class="choose-us-area bg-img ptb-120" style="background-image: url({% static 'frontend/assets/images/choose-us-bg.jpg' %});">
+        <div class="container mw-1690 position-relative z-1">
+            <div class="mb-50 text-center mt-0">
+                <span class="top-title">How It Works</span>
+                <h2 class="main-title mx-auto">Simple Steps to <span class="under-line">Access</span> Your Secure Recovery Wallet</h2>
+            </div>
+            <div class="row align-items-center g-4" data-cues="slideInUp" data-duration="900">
+                <div class="col-lg-4 col-md-6">
+                    <div class="choose-us-content-three">
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Create an Account</h3>
+                                <p>Sign up by providing your email and creating a secure password to begin using the platform.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Verify Your Email</h3>
+                                <p>Confirm your email address through a verification link to activate your account.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Select a Subscription Package</h3>
+                                <p>Choose a protection plan that gives you access to the secure recovery wallet and platform features.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 order-3 order-lg-2">
+                    <div class="text-center reveal">
+                        <img src="{% static 'frontend/assets/images/choose-us-img2.png' %}" alt="choose-us-img2">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 order-2 order-lg-3">
+                    <div class="choose-us-content-three">
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Subscribe</h3>
+                                <p>Complete your subscription to unlock full access to the recovery dashboard and wallet services.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Gain Access to Your Wallet</h3>
+                                <p>Log in to your secure dashboard where recovered assets are safely stored and monitored.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex choose-us-single-item-three">
+                            <div class="flex-shrink-0">
+                                <img src="{% static 'frontend/assets/images/check.svg' %}" alt="check">
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Perform Transactions</h3>
+                                <p>Manage and transfer your recovered assets securely through your protected wallet interface.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <img src="{% static 'frontend/assets/images/shape11.png' %}" class="position-absolute top-0 start-0 d-none d-lg-inline-block" alt="shape11">
+            <img src="{% static 'frontend/assets/images/shape11.png' %}" class="position-absolute top-0 end-0 mt-5 d-none d-lg-inline-block" alt="shape11">
+        </div>
+    </div>
+    <!-- End Choose  Area -->
+
+    <!-- Start About Us Area -->
+    <div class="about-us-area-three pt-120 ptb-50">
+        <div class="container mw-1690">
+            <div class="row g-4 mb-50 align-items-center" data-cues="slideInUp" data-duration="900">
+                <div class="col-lg-6">
+                    <span class="top-title">The Problem</span>
+                    <h2 class="main-title mw-650 ms-0">Recovered Digital Assets Need a  <span class="under-line">Secure</span> Place to Be Stored</h2>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="d-flex justify-content-lg-end">
+                        <a href="about-us.html" class="default-btn">Claim Assets</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4" data-cues="slideInUp" data-duration="900">
+                <div class="col-lg-6">
+                    <div class="about-us-img-three position-relative z-1">
+                        <img src="{% static 'frontend/assets/images/about-img3.jpg' %}" class="ukiyo" alt="about-img">
+
+                        <div class="experience">
+                            <div class="d-flex align-items-center gap-20">
+                                <div class="flex-shrink-0">
+                                    <div class="d-flex gap-10 align-items-center">
+                                        <img src="{% static 'frontend/assets/images/check3.svg' %}" alt="check3">
+                                        <h2 class="mb-0">30+</h2>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <span>Security & Recovery Specialists</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content-two">
+                        <p>When organizations, legal teams, or recovery specialists successfully retrieve digital assets from fraud cases, investigations, or dispute resolutions, the next critical challenge is securely storing and managing those recovered funds.</p>
+
+                        <p>Traditional wallets are not designed to handle recovered or case-related assets, which can expose them to unnecessary risks or poor tracking.</p>
+
+                        <p>Our platform provides a secure wallet environment specifically built for holding and managing recovered digital assets in a structured and protected system.</p>
+
+                        <strong>Key challenges organizations face include:</strong>
+
+                        <div class="position-relative z-1">
+                            <ul class="px-0 list-unstyled">
+                                <li class="d-flex align-items-center gap-12">
+                                    <img src="{% static 'frontend/assets/images/check2.svg' %}" alt="check2">
+                                    <span class="fs-18 text-secondary">No dedicated wallet designed for storing recovered assets</span>
+                                </li>
+                                <li class="d-flex align-items-center gap-12">
+                                    <img src="{% static 'frontend/assets/images/check2.svg' %}" alt="check2">
+                                    <span class="fs-18 text-secondary">Risk of transferring recovered funds into insecure wallets</span>
+                                </li>
+                                <li class="d-flex align-items-center gap-12">
+                                    <img src="{% static 'frontend/assets/images/check2.svg' %}" alt="check2">
+                                    <span class="fs-18 text-secondary">Lack of a centralized system to manage recovered assets</span>
+                                </li>
+                                <li class="d-flex align-items-center gap-12">
+                                    <img src="{% static 'frontend/assets/images/check2.svg' %}" alt="check2">
+                                    <span class="fs-18 text-secondary">Difficulty tracking assets tied to recovery cases</span>
+                                </li>
+                                <li class="d-flex align-items-center gap-12">
+                                    <img src="{% static 'frontend/assets/images/check2.svg' %}" alt="check2">
+                                    <span class="fs-18 text-secondary">Security concerns when holding high-value digital funds</span>
+                                </li>
+                            </ul>
+                            <img src="{% static 'frontend/assets/images/shape11.png' %}" class="position-absolute top-50 end-0 translate-middle-y" alt="shape">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End About Us Area -->
+
+    <!-- Start Fun Fact Area -->
+    {% include "partials/frontend/fun_fact.html" %}
+    <!-- End Fun Fact Area -->
+
+    <!-- Start Covering Area -->
+    {% include "partials/frontend/covering.html" %}
+    <!-- End Covering Area -->
+
+    <!-- Start Testimonial Area -->
+    {% include "partials/frontend/review.html" %}
+    <!-- End Testimonial Area -->
+
+    <!-- Start FAQ  Area -->
+    {% include "partials/frontend/faq.html" %}
+    <!-- End FAQ  Area -->
+
+    <!-- Start Contact Us Area -->
+    <div class="contact-us-area-three">
+        <div class="container mw-1690">
+            <div class="bg-img ptb-120 rounded-5 position-relative z-1 px-4" style="background-image: url({% static 'frontend/assets/images/choose-us-bg.jpg' %});">
+                <div class="text-center" data-cues="slideInUp" data-duration="900">
+                    <span class="top-title">contact us</span>
+                    <h2 class="main-title mw-1055 mx-auto">Whether you're an individual recovering digital <span class="under-line">Assets</span> or an organization managing cases, our team is ready to assist.</h2>
+
+                    <div class="d-flex gap-30 flex-wrap justify-content-center mt-4">
+                        <a href="my-account.html" class="default-btn active">Contact Support</a>
+                    </div>
+                </div>
+                <img src="{% static 'frontend/assets/images/shape12.png' %}" class="shape8 position-absolute top-0 start-0 p-5 d-none d-xl-inline-block" alt="shape12">
+                <img src="{% static 'frontend/assets/images/shape13.png' %}" class="shape8 position-absolute bottom-0 end-0 p-5 d-none d-xl-inline-block" alt="shape13">
+            </div>
+        </div>
+    </div>
+    <!-- End Contact Us Area -->
+
+    <!-- Start Footer Area -->
+    {% include "partials/frontend/footer.html" %}
+    <!-- End Footer Area -->
+
+    <!-- Start CopyRight Area -->
+    {% include "partials/frontend/copyright.html" %}
+    <!-- End CopyRight Area -->
+
+    <!-- Start Back To Up Area -->
+    {% include "partials/frontend/scroll-top.html" %}
+    <!-- End Back To Up Area -->
+
+    <!-- Start Script -->
+    {% include "partials/frontend/script.html" %}
+    <!-- End Script -->
+
+{% endblock body %}

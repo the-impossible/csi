@@ -1,0 +1,42 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+  {% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Re-Verify Email {% endblock %}
+{% block content %}
+    {% url 'account:dashboard' as dashboard_url %}
+    {% with title_sub="Dashboard" title="Re-Verify Email" url=dashboard_url %}
+        {% include "partials/backend/pagetitle.html" %}
+    {% endwith %}
+
+    <!-- begin::App -->
+    <div class="row">
+        <div class="col-12">
+            {% include "partials/backend/messages.html" %}
+            <div class="container">
+        <div class="row position-relative justify-content-center align-items-center">
+            <div class="col-xl-8">
+                <div class="text-center py-20 py-md-16">
+                    <img src="{% static "img/mail.png" %}" width="200" alt="Not Authorized" class="img-fluid mb-12">
+                    {% if has_exceeded != True %}
+                        <h1 class="mb-4 fs-55 text-success">Verify your email with {{ info.name }}</h1>
+                        <p class="max-w-600px mx-auto fs-15 text-muted">We sent an email to <b>{{ email }}</b> To continue, please check your mailbox and verify your email. <br> <br>
+                        Didn't receive the email? <a href="{% url 'auth:reverify_email' %}"> Resend Email</a></p>
+                        {% else %}
+                        <h1 class="mb-4 fs-55 text-success">Verification Failed</h1>
+                        <p class="max-w-600px mx-auto fs-15 text-muted">Supply a new email address from your profile to fully utilize {{info.name }}</p>
+                    {% endif %}
+                    <div class="mt-12 d-flex justify-content-center gap-3">
+                        <a href="{% url "user:account_details" %}" class="btn btn-light">Back to Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div><!--End col-->
+    </div><!--End row-->
+    <!-- End page -->
+
+{% endblock content %}

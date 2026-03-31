@@ -1,0 +1,126 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+  {% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Subscription {% endblock %}
+{% block content %}
+    {% url 'user:dashboard' as dashboard_url %}
+    {% with title_sub="Dashboard" title="Subscription" url=dashboard_url%}
+    {% include "partials/backend/pagetitle.html" %}
+    {% endwith %}
+
+  <!-- Begin page -->
+{% include "partials/backend/messages.html" %}
+
+<div class="row gy-8 mb-5">
+  <div class="col-12">
+
+    {% if not subscription.wallet_enabled %}
+    <div class="pricing-title text-center mb-10">
+      <h4>Choose Your Subscription Plan</h4>
+      <p class="text-muted">
+        Select a plan to activate your secure wallet and manage recovered digital assets safely.
+      </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="row justify-content-center gy-4 mb-5">
+          {% if object_list %}
+            {% for object in object_list %}
+            <div class="col-12 col-md-6 col-lg-4 col-xl-3">
+              <div class="card {% if object.is_popular %}ribbon right{% endif %} mb-0 overflow-hidden">
+                {% if object.is_popular %}
+                  <span class="ribbon2 ribbon-primary"><span>Popular</span></span>
+                {% endif %}
+
+                <div class="card-body text-center">
+                  <img src="/static/backend/assets/images/pages/{% if object.is_popular %}growth{% else %}starter{% endif %}.png" class="img-fluid w-80px mb-3">
+
+                  <h4>{{ object.name }} Plan</h4>
+
+                  <div class="d-flex justify-content-center align-items-baseline mt-2 mb-3">
+                    <sup class="h4 me-1">£</sup>
+                    <h2 class="mb-0 fs-45 fw-normal">{{ object.price }}</h2>
+                    <sub class="text-muted ms-1 h6 fw-normal">/{{ object.billing_cycle.cycle_title }}</sub>
+                  </div>
+
+                  <p class="text-muted mb-3">{{ object.description }}</p>
+
+                  <ul class="list-unstyled fs-15 text-start mx-auto" style="max-width: 350px;">
+                    {% for feature in object.features.all %}
+                    <li class="mb-2">
+                      <i class="bi bi-check-lg me-2 text-primary"></i>{{ feature.feature_title }}
+                    </li>
+                    {% empty %}
+                    <li class="text-muted">No features listed.</li>
+                    {% endfor %}
+                  </ul>
+
+                  <a href="{% url "sub:subscription_deposit" object.id %}" class="btn btn-primary mt-3">Subscribe </a>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          {% else %}
+            <p class="text-center text-muted">No subscription plans available at the moment.</p>
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="row justify-content-center">
+            <div class="col-lg-4">
+
+                <div class="card border-success shadow-sm mt-5">
+                    <div class="card-body text-center p-5">
+
+                        <div class="mb-4">
+                            <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width:70px;height:70px;">
+                                <i class="bi bi-check-lg fs-2"></i>
+                            </div>
+                        </div>
+
+                        <h3 class="mb-2">Subscription Active</h3>
+
+                        <p class="text-muted mb-4">
+                            Your secure wallet is fully activated and ready to manage your digital assets.
+                        </p>
+
+                        <div class="bg-light rounded-3 p-3 mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Plan</span>
+                                <strong>{{ subscription.plan.name }}</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Billing Cycle</span>
+                                <strong>{{ subscription.plan.billing_cycle.cycle_title }}</strong>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Expires</span>
+                                <strong>{{ subscription.expires_at|date:"M d, Y" }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{% url "trx:wallet_withdrawal" %}" class="btn btn-primary">
+                                Withdraw Funds
+                            </a>
+
+                            <a href="{% url 'user:dashboard' %}" class="btn btn-outline-primary">
+                                Go to Dashboard
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,463 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+  {% include "partials/backend/head.html" %}
+  <style>
+    .wrapper { padding: 24px 12px 2px; }
+
+    @keyframes cardAnimation {
+    60% {
+        background-size: 400px 267px;
+        background-position-x: 60%;
+        background-position-y: 60%;
+    }
+    }
+
+    @keyframes cardGradient {
+    0% { background-position: 0% 10%; }
+    50% { background-position: 100% 91%; }
+    100% { background-position: 0% 10%; }
+    }
+
+    .theme {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 360px;
+    gap: 12px;
+    margin-bottom: 24px;
+    margin-top: 16px;
+    img {
+        border-radius: 4px;
+        width: 100%;
+        height: auto;
+        background: rgb(42, 41, 45);
+        border: 1px solid rgb(0 0 0 / 2%);
+    }
+    }
+
+    h2 {
+    margin: 0;
+    margin-top: 24px;
+    text-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 3px 0 rgba(0,0,0,0.02);
+    text-align: center;
+    font-weight: 500;
+    margin-bottom: 16px;
+    }
+
+    .card-wrapper {
+    box-sizing: border-box;
+    grid-gap: 24px;
+    display: grid;
+    justify-content: center;
+    margin-bottom: 24px;
+    }
+
+    .virtual-card {
+    color: white;
+    background-color: rgb(42, 41, 45);
+    border-radius: 10px;
+    height: 227px;
+    width: 100%;
+    max-width: 360px;
+    min-width: unset;
+    position: relative;
+    box-sizing: border-box;
+    padding: 24px;
+    display: grid;
+    margin-bottom: 24px;
+    grid-template-rows: 1fr auto;
+    font-family: AxLLCircular, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14px;
+    box-shadow: 0 0px 8px rgb(0 0 0 / 12%), 0 2px 16px rgb(0 0 0 / 12%),
+        0 4px 20px rgb(0 0 0 / 12%), 0 12px 28px rgb(0 0 0 / 12%);
+    color: rgb(255, 255, 255);
+    &.digital {
+        background-size: 360px 227px;
+        animation-name: cardAnimation;
+        animation-duration: 10s;
+        animation-iteration-count: infinite;
+        transform: translateZ(0);
+        color: black;
+        position: relative;
+        img {
+        filter: drop-shadow(0px 1px 0px rgba(255, 255, 255, 0.3))
+            drop-shadow(0 2px 16px rgba(0, 0, 0, 0.12))
+            drop-shadow(0px 0px 12px rgba(255, 255, 255, 1));
+        filter: drop-shadow(0px 1px 0px rgba(255, 255, 255, 0.3))
+            drop-shadow(0 2px 16px rgba(0, 0, 0, 0.12))
+            drop-shadow(0px 0px 12px rgba(255, 255, 255, 1));
+        filter: drop-shadow(0px 1px 0px rgba(255, 255, 255, 0.3))
+            drop-shadow(0 2px 16px rgba(0, 0, 0, 0.12))
+            drop-shadow(0px 0px 12px rgba(255, 255, 255, 1));
+        }
+        &:before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        box-shadow: 0 -1px 0 0 rgb(255 255 255 / 90%), 0 1px 0 0 rgb(0 0 0 / 20%);
+        position: absolute;
+        z-index: 1;
+        border-radius: 10px;
+        }
+        &:after {
+        content: "";
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        background: linear-gradient(
+            120deg,
+            rgb(255 255 255 / 2%) 30%,
+            rgb(255 255 255 / 25%) 40%,
+            rgb(255 255 255 / 8%) 40%
+            ),
+            linear-gradient(0deg, rgb(255 255 255 / 20%), rgb(255 255 255 / 30%));
+        background-size: 150% 150%;
+        animation: cardGradient 45s ease-in-out infinite;
+        transform: translateZ(0);
+        position: absolute;
+        }
+        &.one {
+        background-image: url("https://assets.codepen.io/14762/snowy-mint.jpg");
+        }
+        &.two {
+        background-image: url("https://assets.codepen.io/14762/egg-sour.jpg");
+        }
+        &.three {
+        background-image: url("https://assets.codepen.io/14762/columbia-blue.jpg");
+        }
+        &.four {
+        background-image: url("https://assets.codepen.io/14762/my-pink.jpg");
+        }
+        &.five {
+        background-image: url("https://assets.codepen.io/14762/buttercup.jpg");
+        }
+        &.six {
+        background-image: url("https://assets.codepen.io/14762/cream-whisper.jpg");
+        }
+        &.seven {
+        background-image: url("https://assets.codepen.io/14762/honeysuckle.jpg");
+        }
+        &.eight {
+        background-image: url("https://assets.codepen.io/14762/tonys-pink.jpg");
+        }
+        color: #1a1d21;
+    }
+    }
+
+    .virtual-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 1;
+    span {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-weight: 500;
+    }
+    img {
+        height: 32px;
+    }
+    }
+
+    .virtual-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    z-index: 1;
+    img {
+        height: 40px;
+    }
+    }
+
+    .virtual-card-name {
+    display: grid;
+    grid-gap: 8px;
+    p {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 1.5px;
+        text-shadow: 0 0px 8px rgb(0 0 0 / 12%);
+        font-weight: 700;
+        max-width: 232px;
+        white-space: nowrap;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        text-overflow: ellipsis;
+    }
+    p:first-child {
+        font-weight: 500;
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+    p:last-child {
+        max-width: 232px;
+        white-space: nowrap;
+        overflow-x: hidden;
+        overflow-y: hidden;
+        text-overflow: ellipsis;
+    }
+    }
+
+    .frozen {
+    filter: grayscale(100%);
+    transition: filter 0.2s ease-in-out;
+    position: relative;
+    .card-top,
+    .card-bottom {
+        filter: blur(6px);
+        transition: filter 0.2s ease-in-out;
+    }
+    }
+
+    .frozen-label {
+    width: 80px;
+    text-align: center;
+    position: absolute;
+    background: rgb(0 0 0 / 80%);
+    z-index: 1;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: white;
+    top: calc(50% - 14px);
+    left: calc(50% - 40px);
+    box-sizing: border-box;
+    }
+
+  </style>
+
+{% endblock head %}
+{% block title %} Bank Card {% endblock %}
+{% block content %}
+    {% url 'user:dashboard' as dashboard_url %}
+    {% with title_sub="Dashboard" title="Bank Card" url=dashboard_url%}
+    {% include "partials/backend/pagetitle.html" %}
+    {% endwith %}
+
+<!--begin::App-->
+    {% include "partials/backend/messages.html" %}
+    <div class="row">
+
+        <!-- Intro Card -->
+        <div class="col-12">
+            <div class="card overflow-hidden position-relative z-1">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Get Your Secure Bank Card Instantly</h5>
+                </div>
+                <div class="card-body p-5">
+                    <p class="text-muted mb-4">
+                        Easily generate secure bank cards for online payments. Control your spending, protect your data, and shop safely with {{ app_name }}.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Application Form or Card Display -->
+        <div class="col-xl-5">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Bank Card</h5>
+                </div>
+                <div class="card-body">
+
+                    {% if user_card.approved %}
+                    <div>
+                        <b>Card Details</b>
+                        <p class="text-muted mb-4 mt-2">Your bank card is listed below. Click on a card to view details or manage settings.</p>
+                        <div class="virtual-card-wrapper d-flex justify-content-center flex-wrap gap-4 mt-5 text-center">
+                            <!-- Active Card -->
+                           <div class="virtual-card digital two {% if not user_card.is_active %}frozen{% endif %}">
+                            {% if not user_card.is_active %}
+                                <span class="frozen-label">Frozen</span>
+                            {% endif %}
+                                <div class="virtual-card-top">
+                                    <span>Physical</span>
+                                    <img src="{% static 'frontend/images/logo-big.svg' %}">
+                                </div>
+
+                                <!-- Card Number & Expiration -->
+                                <div class="card-details" style="z-index: 1; margin: 12px 0;">
+                                    <p style="font-size: 24px; font-weight: bold; margin: 0;">**** **** **** {{ user_card.masked_card_number|slice:"-4:" }}</p>
+                                    {% if user_card.is_active %}
+                                    <p style="font-size: 14px; margin: 0;">Exp: {{ user_card.expiry_date|date:"m/y" }} </p>
+                                    {% else %}
+                                    <p style="font-size: 14px; margin: 8;"></p>
+                                    {% endif %}
+                                </div>
+
+                                <div class="virtual-card-bottom">
+                                    <div class="virtual-card-name text-start">
+                                        <p>Cardholder</p>
+                                        <p>{{request.user.personal_info.first_name|upper}} {{request.user.personal_info.last_name|upper}}</p>
+                                    </div>
+                                    <img src="https://assets.codepen.io/14762/visa-virtual.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons (Manage + Freeze) -->
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+                        <button class="btn btn-outline-primary btn-sm" onclick="toggleCardManage('manage-card-1234')">
+                            <i class="ri-eye-line me-1"></i> View Details
+                        </button>
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="card_id" value="{{ user_card.card_id }}">
+                            <button class="btn btn-outline-{% if user_card.is_active %}danger{% else %}primary{% endif %} btn-sm" name="{% if user_card.is_active %}freeze{% else %}unfreeze{% endif %}">
+                                <i class="ri-lock-line me-1"></i> {% if user_card.is_active %}Freeze Card {% else %}Unfreeze{% endif %}
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Manage Card Section -->
+                    <div id="manage-card-1234" class="card-manage-section d-none border p-3 rounded mt-3 bg-light text-start">
+                        <h6 class="mb-3">Card Details</h6>
+
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">Card Number</small><br>
+                                <strong id="number-1234">{{ user_card.masked_card_number }}</strong>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('number-1234')">
+                                <i class="ri-file-copy-line"></i> Copy
+                            </button>
+                        </div>
+
+                        <div class="mb-2 d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">Expiration Date</small><br>
+                                <strong id="expiry-1234">{{ user_card.expiry_date|date:"m/y" }}</strong>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('expiry-1234')">
+                                <i class="ri-file-copy-line"></i> Copy
+                            </button>
+                        </div>
+
+                        <div class="mb-3 d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">CVV</small><br>
+                                <strong id="cvv-1234">{{ user_card.cvv}}</strong>
+                            </div>
+                            <button class="btn btn-sm btn-outline-secondary" onclick="copyToClipboard('cvv-1234')">
+                                <i class="ri-file-copy-line"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    {% else %}
+                    <b>Application Details</b>
+                    <p class="text-muted mb-4 mt-2">Fill out the form below to apply for a bank card. A one-time issuance fee of $5 is required.</p>
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="d-flex align-items-center gap-5">
+                            <i class="ri-user-line fs-16 text-muted"></i>
+                            <p class="mb-0">{{ request.user.personal_info.first_name }} {{ request.user.personal_info.last_name }}</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-5">
+                            <i class="ri-hashtag fs-16 text-muted"></i>
+                            <p class="mb-0">{{ request.user.username }}</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-5">
+                            <i class="ri-mail-line fs-16 text-muted"></i>
+                            <p class="mb-0">{{ request.user.email }}</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-5 mb-5">
+                            <i class="ri-phone-line fs-16 text-muted"></i>
+                            <p class="mb-0">{{ request.user.contact_info.phone_number }}</p>
+                        </div>
+
+                        {% if not user_card %}
+                            {{ form|crispy }}
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" value="" id="termsCheck" required>
+                                <label class="form-check-label" for="termsCheck">
+                                    I agree to the Terms and Conditions.
+                                </label>
+                                <div class="invalid-feedback">
+                                    You must agree before submitting.
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-5" name="create_card">Create Card</button>
+                        {% else %}
+                            <div class="col-8">
+                                <div class="card ribbon right">
+                                    <div class="card-header">
+                                    <h5 class="card-title mb-0">Card Request Pending</h5>
+
+                                        <span class="ribbon1 ribbon-info">
+                                            In-Progress
+                                        </span>
+                                    </div>
+                                    <div class="card-body text-dark">
+                                        <h5 class="card-title">Review</h5>
+                                        <p class="card-text pt-2">Your bank card request has been received and is currently under review. You'll receive a notification once your card is approved and ready to use. Thank you for your patience.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </form>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Card -->
+        <div class="col-xl-7">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Bank Card Instructions</h5>
+                </div>
+                <div class="card-body">
+                    <ol>
+                        <li>
+                            <p><strong>Fill Out the Bank Card Request Form</strong></p>
+                            <ul>
+                                <li>Fill out the application form with your correct details and preferences. A one-time $5 issuance fee is required to process and create your bank card.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p><strong>Agree to Terms and Conditions</strong></p>
+                            <ul>
+                                <li>Before submission, carefully review and accept our terms and conditions for virtual card issuance and use.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p><strong>Wait for Approval</strong></p>
+                            <ul>
+                                <li>Our team will review your request. Approval typically takes a short time. You will be notified via email or dashboard once approved.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <p><strong>Start Using Your Bank Card</strong></p>
+                            <ul>
+                                <li>Once approved, your bank card details (card number, expiry date, CVV) will become visible on your dashboard. You can now use it for online shopping, subscriptions, and secure global payments.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+    </div>
+        </div><!--End container-fluid-->
+
+    </main><!--End app-wrapper-->
+    <script>
+        function toggleCardManage(id) {
+            const section = document.getElementById(id);
+            section.classList.toggle('d-none');
+        }
+
+        function copyToClipboard(id) {
+            const content = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(content)
+                .then(() => alert("Copied to clipboard"))
+                .catch(() => alert("Failed to copy"));
+        }
+</script>
+{% endblock content %}

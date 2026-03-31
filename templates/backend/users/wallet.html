@@ -1,0 +1,174 @@
+{% extends "base_main.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block head %}
+{% include "partials/backend/head.html" %}
+{% endblock head %}
+{% block title %} Wallet Details {% endblock %}
+{% block content %}
+{% url 'user:dashboard' as dashboard_url %}
+{% with title_sub="Dashboard" title="Wallet Details" url=dashboard_url%}
+{% include "partials/backend/pagetitle.html" %}
+{% endwith %}
+
+<!-- Begin page -->
+{% include "partials/backend/messages.html" %}
+
+<div class="row gy-4 mb-5">
+
+  <!-- SYSTEM DEPOSIT ADDRESSES -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm border-0 h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-4">
+          <div class="me-3 fs-2 text-primary">
+            <i class="bi bi-wallet2"></i>
+          </div>
+
+          <div>
+            <h5 class="card-title mb-0">
+              Deposit Wallet Addresses
+            </h5>
+            <small class="text-muted">
+              See a list of your receiving wallets
+            </small>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-3">
+          {% for wallet in wallets %}
+          <div class="border rounded p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="fw-semibold">
+                {{ wallet.crypto_type }}
+              </div>
+              <span class="badge bg-light text-dark">
+                {{ wallet.crypto_network }}
+              </span>
+            </div>
+
+            <div class="input-group">
+
+              <input type="text" class="form-control" value="{{ wallet.crypto_address }}" readonly>
+
+              <button class="btn btn-outline-secondary copy-address" data-address="{{ wallet.crypto_address }}">
+                <i class="bi bi-copy"></i>
+              </button>
+
+            </div>
+
+            <small class="text-muted">
+              Send only {{ wallet.crypto_type }} to this address.
+            </small>
+
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WITHDRAWAL ADDRESS MANAGEMENT -->
+  <div class="col-lg-4">
+
+    <div class="card shadow-sm border-0 h-100">
+
+      <div class="card-body">
+
+        <div class="d-flex align-items-center mb-4">
+          <div class="me-3 fs-2 text-primary">
+            <i class="bi bi-wallet2"></i>
+          </div>
+
+          <div>
+            <h5 class="card-title mb-0">
+              Withdrawal Addresses
+            </h5>
+            <small class="text-muted">
+              Manage your receiving wallets
+            </small>
+          </div>
+
+        </div>
+
+
+        {% if withdrawal_addresses %}
+
+        <div class="d-flex flex-column gap-3">
+          {% for address in withdrawal_addresses %}
+          <div class="border rounded p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="fw-semibold">
+                {{ address.crypto_type }}
+              </div>
+              <span class="badge bg-success-subtle text-success border border-success">
+                Active
+              </span>
+            </div>
+
+            <div class="input-group">
+              <input type="text" class="form-control" value="{{ address.withdrawal_address }}" readonly>
+              <button class="btn btn-outline-secondary copy-address" data-address="{{ address.withdrawal_address }}">
+                <i class="bi bi-copy"></i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="d-grid mt-4">
+          <a href="{% url "trx:wallet_binding_deposit" %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            Bind New Address
+          </a>
+        </div>
+
+        {% else %}
+        <div class="text-center py-4">
+          <div class="mb-3 fs-1 text-muted">
+            <i class="bi bi-wallet"></i>
+          </div>
+
+          <div class="mb-2 fw-semibold">
+            No Withdrawal Addresses
+          </div>
+
+          <div class="text-muted mb-3">
+            Bind a receiving address to withdraw your funds.
+          </div>
+
+          <div class="d-grid">
+            <a href="{% url "trx:wallet_binding_deposit" %}" class="btn btn-primary">
+              <i class="bi bi-plus-circle me-2"></i>
+              Bind Withdrawal Address
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll(".copy-address").forEach(function(btn) {
+
+    btn.addEventListener("click", function() {
+      const address = this.dataset.address;
+      const icon = this.querySelector("i");
+
+      navigator.clipboard.writeText(address);
+
+      icon.classList.remove("bi-copy");
+      icon.classList.add("bi-check-lg", "text-success");
+
+      setTimeout(function() {
+          icon.classList.remove("bi-check-lg", "text-success");
+          icon.classList.add("bi-copy");
+      }, 2000);
+
+    });
+
+});
+</script>
+{% endblock content %}

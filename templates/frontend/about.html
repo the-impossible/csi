@@ -1,0 +1,229 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} About {% endblock title %}
+{% block head %} {% include 'partials/frontend/head.html' %} {% endblock head %}
+{% block body %}
+    <!-- Start Preloader -->
+   {% include "partials/frontend/preloader.html" %}
+    <!-- End Preloader -->
+
+    <!-- Start Navbar -->
+    {% include "partials/frontend/nav.html" %}
+    <!-- End Navbar -->
+
+    <!-- Start Mobile Navbar Area -->
+    {% include "partials/frontend/mobile_nav.html" %}
+    <!-- End Mobile Navbar Area -->
+
+    <!-- Start Page Banner Area -->
+    <div class="page-banner-area bg-img" style="background-image: url({% static 'frontend/assets/images/page-bg.png' %});">
+        <div class="container position-relative">
+            <div class="page-banner-content text-center">
+                <h2>About Us</h2>
+                <ul class="p-0 m-0 list-unstyled d-flex align-items-center justify-content-center breadcrumbs">
+                    <li>
+                        <a href="{% url "landing:home" %}">Home</a>
+                    </li>
+                    <li>
+                        <span>About Us</span>
+                    </li>
+                </ul>
+            </div>
+            <img src="{% static 'frontend/assets/images/shape14.png' %}" class="position-absolute top-50 start-0 translate-middle-y ps-5 ms-3 d-none d-xl-inline-block transform-unset" alt="shape14">
+            <img src="{% static 'frontend/assets/images/shape15.png' %}" class="position-absolute top-50 end-0 translate-middle-y d-none d-xl-inline-block transform-unset" alt="shape15">
+        </div>
+    </div>
+    <!-- End Page Banner Area -->
+
+    <!-- Start About Area -->
+    <div class="about-area ptb-120">
+        <div class="container mw-1690">
+            <div class="mb-50 mt-0 text-center">
+                <span class="top-title">about {{app_name}}</span>
+                <h2 class="main-title mx-auto">Securing Recovered <span class="under-line">Assets</span> with Trust and Transparency</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="about-img h-100 reveal">
+                        <img src="{% static 'frontend/assets/images/about-img4.jpg' %}" class="h-100 object-fit-cover" alt="about-img">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content2" data-cues="slideInUp" data-duration="900">
+                        <div class="d-sm-flex about-single-info gap-30">
+                            <div class="flex-shrink-0 mb-3 mb-sm-0">
+                                <div class="icon">
+                                    <img src="{% static 'frontend/assets/images/about-icon1.png' %}" alt="about-icon">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Advanced Security Protocols</h3>
+                                <p>Every recovered asset is stored with top-tier encryption, two-factor authentication, and strict access controls to ensure maximum protection.</p>
+                            </div>
+                        </div>
+                        <div class="d-sm-flex about-single-info gap-30">
+                            <div class="flex-shrink-0 mb-3 mb-sm-0">
+                                <div class="icon">
+                                    <img src="{% static 'frontend/assets/images/about-icon2.png' %}" alt="about-icon">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Transparent Recovery Tracking</h3>
+                                <p>Users can monitor the status of their recovered assets in real time, with clear logs and audit trails for full accountability.</p>
+                            </div>
+                        </div>
+                        <div class="d-sm-flex about-single-info gap-30">
+                            <div class="flex-shrink-0 mb-3 mb-sm-0">
+                                <div class="icon">
+                                    <img src="{% static 'frontend/assets/images/about-icon3.png' %}" alt="about-icon">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Global Accessibility and Support</h3>
+                                <p>Our platform serves individuals and organizations across multiple countries, providing reliable support and secure access wherever you are.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End About Area -->
+
+    <!-- Start Covering Area -->
+    {% include "partials/frontend/covering.html" %}
+    <!-- End Covering Area -->
+
+    <!-- Start Partner Area -->
+    {% comment %} {% include "partials/frontend/partner.html" %} {% endcomment %}
+    <!-- End Partner Area -->
+
+    <!-- Start Features Area -->
+    <div class="features-area-two bg-eff6ff ptb-120">
+        <div class="container mw-1690">
+            <div class="text-center mb-60">
+                <span class="top-title">Getting Started</span>
+                <h2 class="main-title mx-auto">Get Set Up And <span class="under-line">Start</span> Spending With Your Card In Minutes</h2>
+            </div>
+
+            <div class="row g-4 justify-content-center" data-cues="slideInUp" data-duration="900">
+                <div class="col-md-6 col-xl-4">
+                    <div class="features-single-item2">
+                        <h3>Create A Free Account</h3>
+                        <p>Begin by registering with your email and creating a secure password. Once your account is created, you will receive a verification email to confirm your identity and activate your dashboard.</p>
+                        <div class="icon">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <img src="{% static 'frontend/assets/images/feature-icon4.png' %}" alt="feature-icon">
+                                <span class="step">STEP 01</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="features-single-item2">
+                        <h3>Choose a Subscription Plan</h3>
+                        <p>Select the subscription package that best fits your needs. Your subscription unlocks access to the secure recovery wallet, allowing you to safely store and manage recovered digital assets within a protected environment.</p>
+                        <div class="icon">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <img src="{% static 'frontend/assets/images/feature-icon5.png' %}" alt="feature-icon">
+                                <span class="step">STEP 02</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="features-single-item2">
+                        <h3>Access Your Secure Wallet</h3>
+                        <p>After activating your account and completing your subscription, you can log in to your dashboard to securely view, store, and manage your recovered assets. Our platform ensures that all assets remain protected./p>
+                        <div class="icon">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <img src="{% static 'frontend/assets/images/feature-icon6.png' %}" alt="feature-icon">
+                                <span class="step">STEP 03</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Features Area -->
+
+    <!-- Start Why Choose Us Area -->
+    <div class="why-choose-us-area ptb-120">
+        <div class="container mw-1690">
+            <div class="row g-4">
+                <div class="col-xl-6">
+                    <div class="why-choose-content" data-cues="slideInUp" data-duration="900">
+                        <span class="top-title" style="text-transform: uppercase;">Why Choose Our Platform</span>
+                        <h2 class="main-title">Built for Security <span class="under-line">Security,</span> Transparency, and Confidence</h2>
+                        <p>Our platform is designed specifically to provide a safe and reliable environment for storing recovered digital assets. With advanced security systems, transparent asset management, and a user-friendly dashboard, we ensure that users can securely access and manage their recovered funds with complete peace of mind.</p>
+
+                        <div class="d-flex why-choose-single-item">
+                            <div class="flex-shrink-0">
+                                <div class="icon">
+                                    <img src="{% static 'frontend/assets/images/why-choose1.png' %}" alt="why-choose">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Secure Infrastructure</h3>
+                                <p>Advanced encryption and authentication systems designed to protect recovered digital assets.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex why-choose-single-item">
+                            <div class="flex-shrink-0">
+                                <div class="icon">
+                                    <img src="{% static 'frontend/assets/images/why-choose2.png' %}" alt="why-choose">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3>Transparent Asset Management</h3>
+                                <p>Clear monitoring tools that allow users to track and manage their assets safely.</p>
+                            </div>
+                        </div>
+
+                        <div class="why-choose-btn d-flex flex-wrap gap-30">
+                            <a href="pricing.html" class="default-btn">Access Wallet</a>
+                            <a href="tel:+447820124453" class="read-more text-decoration-none">
+                                    <i class="ti ti-headphones-filled"></i>
+                                    <span>{{ company_phone }}</span>
+                                </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="why-choose-us-img position-relative z-1 text-center">
+                        <div class="reveal">
+                            <img src="{% static 'frontend/assets/images/why-choose3.jpg' %}" class="img" alt="why-choose-us-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Why Choose Us Area -->
+
+    <!-- Start Fun Fact Area -->
+    {% include "partials/frontend/fun_fact.html" %}
+    <!-- End Fun Fact Area -->
+
+    <!-- Start Testimonial Area -->
+    {% include "partials/frontend/review.html" %}
+    <!-- End Testimonial Area -->
+
+    <!-- Start Footer Area -->
+    {% include "partials/frontend/footer.html" %}
+    <!-- End Footer Area -->
+
+    <!-- Start CopyRight Area -->
+    {% include "partials/frontend/copyright.html" %}
+    <!-- End CopyRight Area -->
+
+    <!-- Start Back To Up Area -->
+    {% include "partials/frontend/scroll-top.html" %}
+    <!-- End Back To Up Area -->
+
+    <!-- Start Script -->
+    {% include "partials/frontend/script.html" %}
+    <!-- End Script -->
+
+{% endblock body %}
